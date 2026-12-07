@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+.shell {
+  --dev-bg: #FBF7F0;
+  --dev-surface: #FFFFFF;
+  --dev-surface-warm: #F6EFE3;
+  --dev-surface-gold: #FDF8EE;
+  --dev-border: #E8DEC9;
+  --dev-border-strong: #D4C3A3;
+  --dev-ink: #24140E;
+  --dev-ink-soft: #4F3A30;
+  --dev-muted: #7C665A;
+  --dev-saffron: #B84A14;
+  --dev-saffron-hover: #993A0C;
+  --dev-saffron-soft: #FDF0E6;
+  --dev-gold: #A97424;
+  --dev-gold-bright: #E6C17A;
+  --dev-sanctum: #24120B;
+  --dev-sanctum-2: #3A1D12;
+  --dev-serif: 'Source Serif 4', 'Merriweather', Georgia, serif;
+  --dev-sans: var(--font-poppins), 'Poppins', system-ui, -apple-system, sans-serif;
+  --dev-devanagari: 'Noto Sans Devanagari', 'Source Serif 4', serif;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--dev-bg);
+  color: var(--dev-ink);
+  font-family: var(--dev-sans);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  width: 100%;
+}
+
+.serifHeading {
+  font-family: var(--dev-serif);
+  letter-spacing: -0.02em;
+}
+
+.devanagariText {
+  font-family: var(--dev-devanagari);
+  line-height: 1.75;
+}
+
+.cardHover {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.cardHover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(36, 20, 14, 0.08);
+  border-color: var(--dev-border-strong);
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--dev-saffron);
+  color: #fff;
+  font-family: var(--dev-sans);
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 13px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(184, 74, 20, 0.24);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btnPrimary:hover {
+  background: var(--dev-saffron-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(184, 74, 20, 0.3);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--dev-surface);
+  color: var(--dev-ink);
+  font-family: var(--dev-sans);
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1.5px solid var(--dev-border-strong);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.btnSecondary:hover {
+  border-color: var(--dev-saffron);
+  background: var(--dev-saffron-soft);
+  color: var(--dev-saffron);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
