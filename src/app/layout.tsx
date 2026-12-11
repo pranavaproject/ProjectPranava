@@ -1,29 +1,49 @@
-import React from 'react';
-import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
-import './globals.css';
-import styles from '@/components/devotional/devotional.module.css';
-import { DevotionalBaseProvider } from '@/components/devotional/DevotionalContext';
-import DevotionalHeader from '@/components/devotional/DevotionalHeader';
-import DevotionalFooter from '@/components/devotional/DevotionalFooter';
+import type { Metadata } from "next";
+import {
+  Mulish,
+  Philosopher,
+  Tiro_Devanagari_Sanskrit,
+} from "next/font/google";
+import "./globals.css";
+import { OmAudioProvider } from "@/components/OmAudioContext";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import { SITE_CONFIG } from "@/lib/site-config";
 
-const poppins = Poppins({
-  variable: '--font-poppins',
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
+const philosopher = Philosopher({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-philosopher",
+  display: "swap",
+});
+
+const mulish = Mulish({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mulish",
+  display: "swap",
+});
+
+const tiroSanskrit = Tiro_Devanagari_Sanskrit({
+  subsets: ["devanagari", "latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-devanagari",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: 'Truhetu Devotional | Sacred Scriptures, Bhagavad Gita & Sloka Wisdom',
-    template: '%s | Truhetu Devotional',
+    default: `${SITE_CONFIG.name} · ${SITE_CONFIG.tagline}`,
+    template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    'Explore Hindu scriptures verse by verse—starting with Shrimad Bhagavad Gita and expanding to Mahabharata, Vedas, Upanishads, and Puranas with word-by-word meanings, examples, FAQs, and community comments.',
+    "Explore the Bhagavad Gita and sacred spiritual stories of Bharat—Sanskrit verses, transliteration, four-quarter word meanings, practical reflections and clear insights.",
   openGraph: {
-    siteName: 'Truhetu Devotional',
-    type: 'website',
-    locale: 'en_US',
+    siteName: SITE_CONFIG.name,
+    type: "website",
+    locale: "en_US",
   },
 };
 
@@ -33,15 +53,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html
+      lang="en"
+      className={`${philosopher.variable} ${mulish.variable} ${tiroSanskrit.variable}`}
+    >
       <body>
-        <DevotionalBaseProvider basePath="">
-          <div className={styles.shell}>
-            <DevotionalHeader />
-            <main style={{ flex: 1 }}>{children}</main>
-            <DevotionalFooter />
-          </div>
-        </DevotionalBaseProvider>
+        <OmAudioProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+        </OmAudioProvider>
       </body>
     </html>
   );
