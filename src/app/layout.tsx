@@ -1,34 +1,67 @@
 import type { Metadata } from "next";
-import {
-  Mulish,
-  Philosopher,
-  Tiro_Devanagari_Sanskrit,
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { OmAudioProvider } from "@/components/OmAudioContext";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-const philosopher = Philosopher({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const philosopher = localFont({
+  src: [
+    {
+      path: "./fonts/philosopher-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/philosopher-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-philosopher",
   display: "swap",
 });
 
-const mulish = Mulish({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const mulish = localFont({
+  src: "./fonts/mulish-latin-400-700-normal.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-mulish",
   display: "swap",
 });
 
-const tiroSanskrit = Tiro_Devanagari_Sanskrit({
-  subsets: ["devanagari", "latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const tiroDevanagari = localFont({
+  src: [
+    {
+      path: "./fonts/tiro-sanskrit-devanagari-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/tiro-sanskrit-devanagari-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-devanagari",
+  display: "swap",
+});
+
+const tiroLatin = localFont({
+  src: [
+    {
+      path: "./fonts/tiro-sanskrit-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/tiro-sanskrit-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--font-devanagari-latin",
   display: "swap",
 });
 
@@ -55,7 +88,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${philosopher.variable} ${mulish.variable} ${tiroSanskrit.variable}`}
+      className={`${philosopher.variable} ${mulish.variable} ${tiroDevanagari.variable} ${tiroLatin.variable}`}
     >
       <body>
         <OmAudioProvider>

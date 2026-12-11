@@ -69,7 +69,8 @@ textarea:focus-visible {
 }
 
 .font-sanskrit {
-  font-family: var(--font-devanagari), "Noto Serif Devanagari", serif;
+  font-family: var(--font-devanagari), var(--font-devanagari-latin),
+    "Noto Serif Devanagari", serif;
 }
 
 summary {
