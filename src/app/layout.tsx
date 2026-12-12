@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { OmAudioProvider } from "@/components/OmAudioContext";
 import SiteHeader from "@/components/SiteHeader";
@@ -96,6 +97,17 @@ export default function RootLayout({
           <main>{children}</main>
           <SiteFooter />
         </OmAudioProvider>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-M7GTRPLT"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
