@@ -101,11 +101,16 @@ export default function RootLayout({
           src="https://www.googletagmanager.com/gtm.js?id=GTM-M7GTRPLT"
           strategy="afterInteractive"
         />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-HG08VWJ3LN"
+          strategy="afterInteractive"
+        />
         <Script id="google-analytics-gtag" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            gtag('config', 'G-HG08VWJ3LN');
           `}
         </Script>
       </body>
