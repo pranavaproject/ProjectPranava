@@ -91,6 +91,13 @@ export default function RootLayout({
       lang="en"
       className={`${philosopher.variable} ${mulish.variable} ${tiroDevanagari.variable} ${tiroLatin.variable}`}
     >
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4559222305405495"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <OmAudioProvider>
           <SiteHeader />
