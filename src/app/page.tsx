@@ -12,11 +12,26 @@ import { EDITORIAL_IMAGES, getBlogIllustration } from "@/lib/editorial-images";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name} · ${SITE_CONFIG.tagline}`,
+  title: {
+    absolute: "ProjectPranava | Bhagavad Gita Studies & Sacred Stories",
+  },
   description:
-    "The Bhagavad Gita and sacred spiritual stories of Bharat, explained one verse at a time with Sanskrit, word meanings, everyday examples and clear wisdom.",
+    "Read the Shrimad Bhagavad Gita and sacred Puranic stories of Bharat—original Sanskrit verses, IAST transliteration, four-quarter word meanings, practical reflections, and essays.",
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "ProjectPranava | Bhagavad Gita Studies & Sacred Stories",
+    description:
+      "Read the Shrimad Bhagavad Gita and sacred Puranic stories of Bharat—original Sanskrit verses, IAST transliteration, four-quarter word meanings, practical reflections, and essays.",
+    type: "website",
+    url: SITE_CONFIG.url,
+    images: [
+      {
+        url: EDITORIAL_IMAGES.gita.src,
+        alt: EDITORIAL_IMAGES.gita.alt,
+      },
+    ],
   },
 };
 
@@ -33,7 +48,31 @@ export default function HomePage() {
           name: SITE_CONFIG.name,
           url: SITE_CONFIG.url,
           description:
-            "Spiritual wisdom of Bharat—Bhagavad Gita verses with Sanskrit, word-by-word meanings, practical reflections and Puranic stories.",
+            "Spiritual wisdom of Bharat—Bhagavad Gita chapter guides and verse studies with Sanskrit, word-by-word meanings, practical reflections and Puranic stories.",
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+          email: SITE_CONFIG.contactEmail,
+          logo: `${SITE_CONFIG.url}/images/brand/pranava-emblem.png`,
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: HOME_FAQS.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
         }}
       />
 
@@ -521,6 +560,60 @@ export default function HomePage() {
 
       {/* Interactive Awaken Section */}
       <AwakenInteractive />
+
+      {/* Editorial Transparency & Reader Trust */}
+      <section
+        aria-labelledby="editorial-trust-heading"
+        style={{
+          maxWidth: "860px",
+          margin: "0 auto",
+          padding: "64px 24px",
+          textAlign: "center",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "12px",
+        }}
+      >
+        <div
+          style={{
+            fontSize: "13px",
+            fontWeight: 700,
+            color: "var(--gold-text)",
+          }}
+        >
+          Independent Educational Publication
+        </div>
+        <h2
+          id="editorial-trust-heading"
+          className="font-heading"
+          style={{
+            margin: 0,
+            fontSize: "28px",
+            lineHeight: 1.3,
+            color: "var(--indigo)",
+          }}
+        >
+          Researched, clearly written, and open to every reader
+        </h2>
+        <p style={{ margin: 0, maxWidth: "660px", fontSize: "16px", color: "var(--ink-body)" }}>
+          Every verse study and sacred story on ProjectPranava is reviewed by
+          our editorial desk against classical Sanskrit and regional Puranic
+          sources, with zero sign-in walls. Read our{" "}
+          <Link href="/about" style={{ textDecoration: "underline" }}>
+            About &amp; Editorial Standards
+          </Link>
+          ,{" "}
+          <Link href="/disclaimer" style={{ textDecoration: "underline" }}>
+            Disclaimer
+          </Link>
+          , or{" "}
+          <Link href="/contact" style={{ textDecoration: "underline" }}>
+            Contact us
+          </Link>{" "}
+          with corrections.
+        </p>
+      </section>
     </>
   );
 }

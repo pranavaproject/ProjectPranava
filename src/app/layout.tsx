@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
+import ConsentManager from "@/components/ConsentManager";
 import { OmAudioProvider } from "@/components/OmAudioContext";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -74,10 +75,25 @@ export const metadata: Metadata = {
   },
   description:
     "Explore the Bhagavad Gita and sacred spiritual stories of Bharat—Sanskrit verses, transliteration, four-quarter word meanings, practical reflections and clear insights.",
+  other: {
+    "google-adsense-account": SITE_CONFIG.adSenseClient,
+  },
   openGraph: {
     siteName: SITE_CONFIG.name,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/images/editorial/gita-kurukshetra.jpg",
+        width: 1200,
+        height: 630,
+        alt: "ProjectPranava — Bhagavad Gita studies and sacred stories of Bharat",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/images/editorial/gita-kurukshetra.jpg"],
   },
 };
 
@@ -94,22 +110,50 @@ export default function RootLayout({
       <head>
         <script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4559222305405495"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.adSenseClient}`}
           crossOrigin="anonymous"
         />
       </head>
       <body>
+        <Script id="google-consent-default" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              'ad_storage': 'denied',
+              'ad_user_data': 'denied',
+              'ad_personalization': 'denied',
+              'analytics_storage': 'denied',
+              'functionality_storage': 'granted',
+              'security_storage': 'granted',
+              'wait_for_update': 500
+            });
+            try {
+              var saved = localStorage.getItem('pranava_cookie_consent_v1');
+              if (saved) {
+                var parsed = JSON.parse(saved);
+                gtag('consent', 'update', {
+                  'ad_storage': parsed.advertising ? 'granted' : 'denied',
+                  'ad_user_data': parsed.advertising ? 'granted' : 'denied',
+                  'ad_personalization': parsed.advertising ? 'granted' : 'denied',
+                  'analytics_storage': parsed.analytics ? 'granted' : 'denied'
+                });
+              }
+            } catch (e) {}
+          `}
+        </Script>
         <OmAudioProvider>
           <SiteHeader />
           <main>{children}</main>
           <SiteFooter />
+          <ConsentManager />
         </OmAudioProvider>
         <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-M7GTRPLT"
+          src={`https://www.googletagmanager.com/gtm.js?id=${SITE_CONFIG.gtmId}`}
           strategy="afterInteractive"
         />
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-HG08VWJ3LN"
+          src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.gaId}`}
           strategy="afterInteractive"
         />
         <Script id="google-analytics-gtag" strategy="afterInteractive">
@@ -117,7 +161,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-HG08VWJ3LN');
+            gtag('config', '${SITE_CONFIG.gaId}');
           `}
         </Script>
       </body>

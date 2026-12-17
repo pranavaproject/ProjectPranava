@@ -417,6 +417,20 @@ export default function ChapterTwoPage() {
         >
           All 18 Chapters
         </Link>
+        <Link
+          href="/bhagavad-gita/chapter-3"
+          className="interactive-pill"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            minHeight: "48px",
+            padding: "0 22px",
+            border: "1px solid var(--gold-border)",
+            borderRadius: "999px",
+          }}
+        >
+          Chapter 3 · Karma Yoga →
+        </Link>
       </nav>
     </>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 import LegalShell from "@/components/LegalShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -172,7 +173,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Analytics and advertising partners</strong>, including
-            Google.
+            Google (Google Analytics and Google AdSense) and Google Tag Manager.
           </li>
           <li>
             <strong>Authorities</strong>, when the law requires it.
@@ -199,8 +200,9 @@ export default function PrivacyPage() {
           }}
         >
           <li>
-            Third-party vendors, including Google, use cookies to serve ads
-            based on your prior visits to this site or other sites.
+            Third-party vendors, including Google (via Google AdSense), use
+            cookies to serve ads based on your prior visits to this site or
+            other sites.
           </li>
           <li>
             Google’s use of advertising cookies enables it and its partners to
@@ -209,6 +211,15 @@ export default function PrivacyPage() {
           </li>
           <li>
             You may opt out of personalised advertising by visiting{" "}
+            <a
+              href="https://myadcenter.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: "underline" }}
+            >
+              Google My Ad Center
+            </a>{" "}
+            or{" "}
             <a
               href="https://adssettings.google.com"
               target="_blank"
@@ -226,6 +237,21 @@ export default function PrivacyPage() {
               style={{ textDecoration: "underline" }}
             >
               aboutads.info
+            </a>
+            .
+          </li>
+          <li>
+            We also use Google Analytics ({SITE_CONFIG.gaId}) and Google Tag
+            Manager ({SITE_CONFIG.gtmId}) to understand aggregate readership and
+            improve clarity. You can control analytics consent below or install
+            the{" "}
+            <a
+              href="https://tools.google.com/dlpage/gaoptout"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: "underline" }}
+            >
+              Google Analytics Opt-out Browser Add-on
             </a>
             .
           </li>
@@ -362,10 +388,18 @@ export default function PrivacyPage() {
         </div>
 
         <p style={{ margin: 0 }}>
-          You can delete or block cookies in your browser settings. For ad
-          choices, see the Advertising section above. Where the law requires
-          consent, we will request it before setting optional cookies.
+          You can delete or block cookies in your browser settings, or update
+          your analytics and advertising consent choice at any time using the
+          button below. Where the law requires consent, optional analytics and
+          advertising cookies remain disabled until you choose your preference.
         </p>
+
+        <div>
+          <CookieSettingsButton
+            label="Manage Cookie Preferences"
+            variant="pill"
+          />
+        </div>
       </LegalShell>
     </>
   );

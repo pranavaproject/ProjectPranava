@@ -10,9 +10,22 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Shrimad Bhagavad Gita · 18 Chapters & Verse Studies",
   description:
-    "Explore the Shrimad Bhagavad Gita organised across Karma, Bhakti and Jnana Yoga—read Chapter 1 verses 1.1–1.5 and Sloka 2.47 with Sanskrit and word meanings.",
+    "Explore all 18 chapters of the Shrimad Bhagavad Gita organised across Karma, Bhakti and Jnana Yoga—plus in-depth Sanskrit verse studies for Chapter 1 and Sloka 2.47.",
   alternates: {
     canonical: "/bhagavad-gita",
+  },
+  openGraph: {
+    title: "Shrimad Bhagavad Gita · 18 Chapters & Verse Studies",
+    description:
+      "Explore all 18 chapters of the Shrimad Bhagavad Gita organised across Karma, Bhakti and Jnana Yoga.",
+    type: "website",
+    url: `${SITE_CONFIG.url}/bhagavad-gita`,
+    images: [
+      {
+        url: EDITORIAL_IMAGES.gita.src,
+        alt: EDITORIAL_IMAGES.gita.alt,
+      },
+    ],
   },
 };
 

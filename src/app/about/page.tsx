@@ -31,6 +31,16 @@ export default function AboutPage() {
           ],
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About ProjectPranava",
+          url: `${SITE_CONFIG.url}/about`,
+          description:
+            "Learn about ProjectPranava—an independent educational publication sharing Bhagavad Gita studies and Puranic stories.",
+        }}
+      />
 
       <LegalShell
         title="About Us"
@@ -68,11 +78,15 @@ export default function AboutPage() {
           }}
         >
           <li>
-            <strong>Bhagavad Gita verse studies:</strong> each sloka page
-            presents the Sanskrit in Devanagari, toggleable IAST
-            transliteration, a four-quarter word-by-word glossary, scene context,
-            practical daily-life examples, echoes in related Upanishads and
-            scriptures, and thoughtful questions—starting with{" "}
+            <strong>Bhagavad Gita chapter guides &amp; verse studies:</strong>{" "}
+            structured study guides across all{" "}
+            <Link href="/bhagavad-gita" style={{ textDecoration: "underline" }}>
+              18 chapters
+            </Link>{" "}
+            plus detailed sloka pages presenting Sanskrit in Devanagari,
+            toggleable IAST transliteration, a four-quarter word-by-word
+            glossary, scene context, practical daily-life examples, echoes in
+            related Upanishads and scriptures, and thoughtful questions—including{" "}
             <Link
               href="/bhagavad-gita/chapter-1"
               style={{ textDecoration: "underline" }}
@@ -122,10 +136,28 @@ export default function AboutPage() {
         </p>
 
         <p style={{ margin: 0 }}>
+          Our primary reference texts include the Mahabharata (Bhishma Parva
+          for the Shrimad Bhagavad Gita), principal Upanishads (such as
+          Chandogya, Taittiriya, Isha, and Brihadaranyaka), classical Puranas
+          (Shiva Purana, Bhagavata Purana, Vishnu Purana, Brahma Vaivarta
+          Purana, and Mahabhagavata Purana), and Tamil devotional literature
+          including the Kanda Puranam and Thiruvilaiyadal Puranam.
+        </p>
+
+        <p style={{ margin: 0 }}>
           ProjectPranava is an independent educational publication, not a
           religious institution, and we do not speak for any temple, math, or
-          sampradaya. Reading requires no sign-in or subscription. If you spot a
-          typographical, transliteration, or factual error, please write to{" "}
+          sampradaya. Reading requires no sign-in or subscription. You can also
+          review our{" "}
+          <Link href="/disclaimer" style={{ textDecoration: "underline" }}>
+            Disclaimer
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" style={{ textDecoration: "underline" }}>
+            Privacy Policy
+          </Link>
+          . If you spot a typographical, transliteration, or factual error,
+          please write to{" "}
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
             style={{ textDecoration: "underline" }}

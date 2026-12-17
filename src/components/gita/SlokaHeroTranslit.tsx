@@ -1,24 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useOmAudio } from "@/components/OmAudioContext";
 import { SoundWaveLeft, SoundWaveRight } from "@/components/SoundWaves";
 
 interface SlokaHeroTranslitProps {
+  slokaId: string;
   speaker: string;
   sanskrit: string;
   transliteration: string;
 }
 
 export default function SlokaHeroTranslit({
+  slokaId,
   speaker,
   sanskrit,
   transliteration,
 }: SlokaHeroTranslitProps) {
   const [showIast, setShowIast] = useState(true);
+  const { isPlaying, toggleOm, setActiveSloka } = useOmAudio();
+
+  useEffect(() => {
+    setActiveSloka({ id: slokaId, sanskrit });
+    return () => {
+      setActiveSloka(null);
+    };
+  }, [sanskrit, setActiveSloka, slokaId]);
 
   return (
     <>
       <div
+        className={isPlaying ? "pranava-stage active" : undefined}
         style={{
           display: "flex",
           alignItems: "center",
@@ -79,25 +92,63 @@ export default function SlokaHeroTranslit({
         <SoundWaveRight height={260} />
       </div>
 
-      <button
-        type="button"
-        onClick={() => setShowIast((prev) => !prev)}
-        aria-pressed={showIast}
+      <div
         style={{
-          minHeight: "44px",
-          padding: "0 22px",
-          borderRadius: "999px",
-          border: "1px solid var(--gold-border)",
-          background: "transparent",
-          color: "var(--indigo)",
-          fontFamily: "inherit",
-          fontSize: "14px",
-          fontWeight: 600,
-          cursor: "pointer",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: "12px",
         }}
       >
-        {showIast ? "Hide transliteration" : "Show transliteration"}
-      </button>
+        <button
+          type="button"
+          onClick={toggleOm}
+          aria-pressed={isPlaying}
+          className="interactive-pill"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            minHeight: "44px",
+            padding: "0 22px",
+            borderRadius: "999px",
+            border: `1px solid ${isPlaying ? "var(--indigo)" : "var(--gold-border)"}`,
+            background: isPlaying ? "var(--indigo)" : "var(--bg-card)",
+            color: isPlaying ? "var(--bg-cream)" : "var(--indigo)",
+            fontFamily: "inherit",
+            fontSize: "14px",
+            fontWeight: 700,
+            cursor: "pointer",
+          }}
+        >
+          {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
+          <span>
+            {isPlaying
+              ? "Sloka Music Active · Tap to Pause"
+              : "Listen to Sloka"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowIast((prev) => !prev)}
+          aria-pressed={showIast}
+          style={{
+            minHeight: "44px",
+            padding: "0 22px",
+            borderRadius: "999px",
+            border: "1px solid var(--gold-border)",
+            background: "transparent",
+            color: "var(--indigo)",
+            fontFamily: "inherit",
+            fontSize: "14px",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          {showIast ? "Hide transliteration" : "Show transliteration"}
+        </button>
+      </div>
     </>
   );
 }

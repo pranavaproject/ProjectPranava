@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LegalShell from "@/components/LegalShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -95,6 +96,17 @@ export default function TermsPage() {
             </li>
           ))}
         </ol>
+        <p style={{ margin: 0 }}>
+          These terms should be read together with our{" "}
+          <Link href="/privacy" style={{ textDecoration: "underline" }}>
+            Privacy &amp; Cookie Policy
+          </Link>{" "}
+          and{" "}
+          <Link href="/disclaimer" style={{ textDecoration: "underline" }}>
+            Disclaimer
+          </Link>
+          .
+        </p>
       </LegalShell>
     </>
   );

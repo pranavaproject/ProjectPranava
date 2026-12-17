@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight, Search, Sparkles, Volume2, VolumeX, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { type FormEvent, useMemo, useState } from "react";
 import { useOmAudio } from "@/components/OmAudioContext";
 import { SoundWaveLeft, SoundWaveRight } from "@/components/SoundWaves";
 import type { BlogPost } from "@/data/blogs";
@@ -35,6 +36,7 @@ export default function HeroPranavaInteractive({
   slokas,
   blogs,
 }: HeroPranavaInteractiveProps) {
+  const router = useRouter();
   const { isPlaying, toggleOm } = useOmAudio();
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
@@ -53,6 +55,9 @@ export default function HeroPranavaInteractive({
         s.heading,
         s.translation,
         s.meaningLead,
+        s.meaningParagraphs.join(" "),
+        s.inYourDay.map((d) => `${d.tag} ${d.title} ${d.text}`).join(" "),
+        s.echoes.map((e) => `${e.source} ${e.meaning}`).join(" "),
         s.keywords.join(" "),
         s.sceneContext,
       ]
@@ -66,7 +71,7 @@ export default function HeroPranavaInteractive({
       title: b.title,
       subtitle: b.excerpt,
       href: b.urlPath,
-      searchBlob: [b.title, b.category, b.excerpt, b.keywords.join(" ")]
+      searchBlob: [b.title, b.category, b.excerpt, b.content, b.keywords.join(" ")]
         .join(" ")
         .toLowerCase(),
     }));
@@ -84,6 +89,13 @@ export default function HeroPranavaInteractive({
   }, [index, trimmed]);
 
   const stageActive = isPlaying || focused || hoveredEmblem || trimmed.length > 0;
+
+  const handleSearchSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (matches[0]) {
+      router.push(matches[0].href);
+    }
+  };
 
   return (
     <section
@@ -120,10 +132,10 @@ export default function HeroPranavaInteractive({
           aria-pressed={isPlaying}
           aria-label={
             isPlaying
-              ? "Pause ambient Om resonance"
-              : "Play ambient Om resonance"
+              ? "Pause Aum chant"
+              : "Play Aum chant"
           }
-          title={isPlaying ? "Pause Om sound" : "Tap to listen to Om (136.1 Hz)"}
+          title={isPlaying ? "Pause Aum chant" : "Tap to listen to Aum (136.1 Hz)"}
           style={{
             position: "relative",
             width: "152px",
@@ -181,8 +193,8 @@ export default function HeroPranavaInteractive({
         {isPlaying ? <Volume2 size={15} /> : <VolumeX size={15} />}
         <span>
           {isPlaying
-            ? "Om Resonance Active · Tap to Pause"
-            : "Tap Emblem or Here to Listen to Om"}
+            ? "Aum Chant Active · Tap to Pause"
+            : "Tap Emblem or Here to Listen to Aum"}
         </span>
       </button>
 
@@ -215,7 +227,10 @@ export default function HeroPranavaInteractive({
           marginTop: "6px",
         }}
       >
-        <div
+        <form
+          onSubmit={handleSearchSubmit}
+          role="search"
+          aria-label="Search verses and sacred stories"
           style={{
             display: "flex",
             alignItems: "center",
@@ -291,28 +306,26 @@ export default function HeroPranavaInteractive({
               <X size={16} />
             </button>
           )}
-          <Link
-            href={
-              matches[0]
-                ? matches[0].href
-                : "/bhagavad-gita/chapter-2/sloka-47"
-            }
-            aria-label="Explore top match"
+          <button
+            type="submit"
+            aria-label={matches[0] ? `Open ${matches[0].title}` : "Search library"}
             style={{
               width: "42px",
               height: "42px",
               borderRadius: "50%",
+              border: 0,
               background: "var(--indigo)",
               color: "var(--bg-cream)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              cursor: "pointer",
               flexShrink: 0,
             }}
           >
             <ArrowUpRight size={18} />
-          </Link>
-        </div>
+          </button>
+        </form>
 
         {/* Starter Discovery Chips */}
         <div
@@ -383,8 +396,8 @@ export default function HeroPranavaInteractive({
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                 <Sparkles size={14} />
                 {matches.length > 0
-                  ? `${matches.length} published match${matches.length === 1 ? "" : "es"} found`
-                  : "No exact match in the current library"}
+                  ? `${matches.length} match${matches.length === 1 ? "" : "es"} found`
+                  : "No matching verse or story found"}
               </span>
               <button
                 type="button"

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/data/blogs";
+import { GITA_CHAPTER_GUIDES } from "@/data/gita-chapters";
 import { SLOKAS } from "@/data/slokas";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -65,6 +66,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  const chapterGuideRoutes: MetadataRoute.Sitemap = GITA_CHAPTER_GUIDES.map(
+    (ch) => ({
+      url: `${base}${ch.urlPath}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    })
+  );
+
   const slokaRoutes: MetadataRoute.Sitemap = SLOKAS.map((s) => ({
     url: `${base}${s.urlPath}`,
     lastModified: now,
@@ -79,5 +89,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...slokaRoutes, ...blogRoutes];
+  return [
+    ...staticRoutes,
+    ...chapterGuideRoutes,
+    ...slokaRoutes,
+    ...blogRoutes,
+  ];
 }

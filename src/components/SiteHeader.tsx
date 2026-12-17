@@ -17,12 +17,13 @@ const NAV_ITEMS = [
   },
   { label: "Stories", href: "/blog", matchPrefix: "/blog" },
   { label: "About", href: "/about", matchPrefix: "/about" },
+  { label: "Contact", href: "/contact", matchPrefix: "/contact" },
 ];
 
 export default function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { isPlaying, toggleOm } = useOmAudio();
+  const { isPlaying, audioMode, toggleOm } = useOmAudio();
 
   const isActive = (item: (typeof NAV_ITEMS)[number]) => {
     if (item.matchExact) return pathname === item.href;
@@ -106,7 +107,15 @@ export default function SiteHeader() {
             type="button"
             onClick={toggleOm}
             aria-pressed={isPlaying}
-            aria-label={isPlaying ? "Pause Om sound" : "Play Om sound"}
+            aria-label={
+              audioMode === "sloka"
+                ? isPlaying
+                  ? "Pause Sloka music"
+                  : "Play Sloka music"
+                : isPlaying
+                  ? "Pause Aum chant"
+                  : "Play Aum chant"
+            }
             className="interactive-pill"
             style={{
               display: "inline-flex",
@@ -125,7 +134,7 @@ export default function SiteHeader() {
             }}
           >
             {isPlaying ? <Volume2 size={15} /> : <VolumeX size={15} />}
-            <span>Om</span>
+            <span>{audioMode === "sloka" ? "Sloka" : "Aum"}</span>
           </button>
 
           <button

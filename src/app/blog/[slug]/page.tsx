@@ -23,6 +23,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogBySlug(slug);
   if (!post) return {};
+  const art = getBlogIllustration(post.slug);
 
   return {
     title: post.metaTitle,
@@ -36,6 +37,18 @@ export async function generateMetadata({
       description: post.metaDescription,
       type: "article",
       url: `${SITE_CONFIG.url}${post.urlPath}`,
+      images: [
+        {
+          url: art.src,
+          alt: art.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.metaTitle,
+      description: post.metaDescription,
+      images: [art.src],
     },
   };
 }
@@ -88,6 +101,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           "@type": "Article",
           headline: post.title,
           description: post.metaDescription,
+          image: `${SITE_CONFIG.url}${art.src}`,
+          inLanguage: "en",
+          datePublished: SITE_CONFIG.publishedDateIso,
+          dateModified: SITE_CONFIG.publishedDateIso,
           author: {
             "@type": "Organization",
             name: SITE_CONFIG.editorialCredit,
@@ -147,7 +164,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {post.title}
           </h1>
           <div style={{ fontSize: "14px", color: "var(--ink-muted)" }}>
-            Written &amp; reviewed by {SITE_CONFIG.editorialCredit}
+            Written &amp; reviewed by {SITE_CONFIG.editorialCredit} · Updated{" "}
+            {SITE_CONFIG.effectiveDate}
           </div>
         </header>
 

@@ -15,6 +15,7 @@ import {
   PUBLISHED_SLOKA_PATHS,
   SLOKAS,
 } from "@/data/slokas";
+import { EDITORIAL_IMAGES } from "@/lib/editorial-images";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 interface SlokaPageProps {
@@ -23,8 +24,7 @@ interface SlokaPageProps {
 
 const PUBLISHED_HUB_PATHS = new Set([
   "/bhagavad-gita",
-  "/bhagavad-gita/chapter-1",
-  "/bhagavad-gita/chapter-2",
+  ...Array.from({ length: 18 }, (_, i) => `/bhagavad-gita/chapter-${i + 1}`),
 ]);
 
 function isPublishedTarget(href: string): boolean {
@@ -57,6 +57,18 @@ export async function generateMetadata({
       description: entry.metaDescription,
       type: "article",
       url: `${SITE_CONFIG.url}${entry.urlPath}`,
+      images: [
+        {
+          url: EDITORIAL_IMAGES.gita.src,
+          alt: EDITORIAL_IMAGES.gita.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: entry.metaTitle,
+      description: entry.metaDescription,
+      images: [EDITORIAL_IMAGES.gita.src],
     },
   };
 }
@@ -110,6 +122,27 @@ export default async function SlokaPage({ params }: SlokaPageProps) {
     })),
   };
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.metaTitle.replace(/\s*\|\s*Project\s*Pranava$/i, ""),
+    description: entry.metaDescription,
+    image: `${SITE_CONFIG.url}${EDITORIAL_IMAGES.gita.src}`,
+    inLanguage: "en",
+    datePublished: SITE_CONFIG.publishedDateIso,
+    dateModified: SITE_CONFIG.publishedDateIso,
+    author: {
+      "@type": "Organization",
+      name: SITE_CONFIG.editorialCredit,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+    mainEntityOfPage: `${SITE_CONFIG.url}${entry.urlPath}`,
+  };
+
   const prevHref =
     entry.prevLink && isPublishedTarget(entry.prevLink.href)
       ? entry.prevLink.href
@@ -123,6 +156,7 @@ export default async function SlokaPage({ params }: SlokaPageProps) {
     <>
       <ReadingProgressBar />
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
 
       {/* Hero: Breadcrumb, Sanskrit, Transliteration, Heading, Translation, Context */}
@@ -147,6 +181,7 @@ export default async function SlokaPage({ params }: SlokaPageProps) {
         </div>
 
         <SlokaHeroTranslit
+          slokaId={entry.id}
           speaker={entry.speaker}
           sanskrit={entry.sanskrit}
           transliteration={entry.transliteration}
@@ -194,7 +229,8 @@ export default async function SlokaPage({ params }: SlokaPageProps) {
         />
 
         <div style={{ fontSize: "13px", color: "var(--gold-text)" }}>
-          {entry.translationSource} · Reviewed by {SITE_CONFIG.editorialCredit}
+          {entry.translationSource} · Reviewed by {SITE_CONFIG.editorialCredit}{" "}
+          · Updated {SITE_CONFIG.effectiveDate}
         </div>
       </section>
 
@@ -531,8 +567,36 @@ export default async function SlokaPage({ params }: SlokaPageProps) {
           >
             {entry.nextLink.label}
           </Link>
+        ) : entry.urlPath !== "/bhagavad-gita/chapter-2/sloka-47" ? (
+          <Link
+            href="/bhagavad-gita/chapter-2/sloka-47"
+            className="interactive-pill"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              minHeight: "48px",
+              padding: "0 22px",
+              border: "1px solid var(--gold-border)",
+              borderRadius: "999px",
+            }}
+          >
+            Featured: Gita 2.47 →
+          </Link>
         ) : (
-          <span />
+          <Link
+            href="/bhagavad-gita/chapter-3"
+            className="interactive-pill"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              minHeight: "48px",
+              padding: "0 22px",
+              border: "1px solid var(--gold-border)",
+              borderRadius: "999px",
+            }}
+          >
+            Chapter 3 · Karma Yoga →
+          </Link>
         )}
       </nav>
     </>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export default function SiteFooter() {
   return (
@@ -81,6 +82,7 @@ export default function SiteFooter() {
         >
           Disclaimer
         </Link>
+        <CookieSettingsButton />
       </nav>
 
       <div style={{ fontSize: "13px", color: "var(--ink-muted)" }}>

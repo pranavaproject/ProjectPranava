@@ -77,7 +77,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Karma Yoga",
     subtitle: "Selfless action",
     slokaCount: 43,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-3",
   },
   {
@@ -86,7 +86,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Jnana Karma Sannyasa Yoga",
     subtitle: "Wisdom in action and divine descent",
     slokaCount: 42,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-4",
   },
   {
@@ -95,7 +95,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Karma Sannyasa Yoga",
     subtitle: "Action and inner renunciation",
     slokaCount: 29,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-5",
   },
   {
@@ -104,7 +104,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Dhyana Yoga",
     subtitle: "Meditation and mastery of the mind",
     slokaCount: 47,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-6",
   },
   {
@@ -113,7 +113,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Jnana Vijnana Yoga",
     subtitle: "Knowledge and realized wisdom",
     slokaCount: 30,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-7",
   },
   {
@@ -122,7 +122,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Akshara Brahma Yoga",
     subtitle: "The imperishable Absolute",
     slokaCount: 28,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-8",
   },
   {
@@ -131,7 +131,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Rajavidya Rajaguhya Yoga",
     subtitle: "The sovereign knowledge and secret",
     slokaCount: 34,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-9",
   },
   {
@@ -140,7 +140,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Vibhuti Yoga",
     subtitle: "Divine splendours in creation",
     slokaCount: 42,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-10",
   },
   {
@@ -149,7 +149,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Vishwarupa Darshana Yoga",
     subtitle: "Vision of the cosmic form",
     slokaCount: 55,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-11",
   },
   {
@@ -158,7 +158,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Bhakti Yoga",
     subtitle: "The path of loving devotion",
     slokaCount: 20,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-12",
   },
   {
@@ -167,7 +167,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Kshetra Kshetrajna Vibhaga Yoga",
     subtitle: "The field and its knower",
     slokaCount: 34,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-13",
   },
   {
@@ -176,7 +176,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Gunatraya Vibhaga Yoga",
     subtitle: "The three gunas of nature",
     slokaCount: 27,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-14",
   },
   {
@@ -185,7 +185,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Purushottama Yoga",
     subtitle: "The Supreme Spirit and the cosmic tree",
     slokaCount: 20,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-15",
   },
   {
@@ -194,7 +194,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Daivasura Sampad Vibhaga Yoga",
     subtitle: "Divine and destructive tendencies",
     slokaCount: 24,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-16",
   },
   {
@@ -203,7 +203,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Shraddhatraya Vibhaga Yoga",
     subtitle: "Three expressions of faith",
     slokaCount: 28,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-17",
   },
   {
@@ -212,7 +212,7 @@ export const GITA_CHAPTERS: GitaChapterSummary[] = [
     name: "Moksha Sannyasa Yoga",
     subtitle: "Liberation through surrender and duty",
     slokaCount: 78,
-    isPublished: false,
+    isPublished: true,
     href: "/bhagavad-gita/chapter-18",
   },
 ];
@@ -283,8 +283,8 @@ export const LIBRARY_DOORS: LibraryDoor[] = [
   {
     sanskrit: "गीता",
     title: "Shrimad Bhagavad Gita",
-    subtitle: "Overview of all 3 paths and 18 chapters of Krishna’s counsel",
-    badge: "Start here",
+    subtitle: "Complete 18 chapter study guides across Karma, Bhakti & Jnana Yoga",
+    badge: "18 chapters",
     href: "/bhagavad-gita",
   },
   {

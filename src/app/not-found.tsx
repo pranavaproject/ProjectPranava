@@ -31,11 +31,11 @@ export default function NotFound() {
           color: "var(--indigo)",
         }}
       >
-        This page is not in the library yet
+        We could not find that page
       </h1>
       <p style={{ margin: 0, color: "var(--ink-body)" }}>
-        You may return home, explore the published verses of the Bhagavad Gita,
-        or read our sacred stories.
+        The link may have moved or been mistyped. You can return home, explore
+        the Bhagavad Gita study library, read our sacred stories, or contact us.
       </p>
       <div
         style={{

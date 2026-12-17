@@ -50,6 +50,16 @@ export default function ContactPage() {
           ],
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact ProjectPranava",
+          url: `${SITE_CONFIG.url}/contact`,
+          description:
+            "Contact ProjectPranava for general questions, verse corrections, privacy requests, and copyright inquiries.",
+        }}
+      />
 
       <LegalShell
         title="Contact Us"

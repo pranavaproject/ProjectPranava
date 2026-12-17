@@ -17,6 +17,7 @@ export default function ContactFormClient() {
   const [pageUrl, setPageUrl] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
+  const [notice, setNotice] = useState("");
 
   const formattedBody = [
     `Topic: ${topic}`,
@@ -33,6 +34,11 @@ export default function ContactFormClient() {
   )}&body=${encodeURIComponent(formattedBody)}`;
 
   const handleCopy = async () => {
+    if (!message.trim()) {
+      setNotice("Please write a brief message first so we know how to help.");
+      return;
+    }
+    setNotice("");
     try {
       await navigator.clipboard.writeText(
         `To: ${SITE_CONFIG.contactEmail}\nSubject: [ProjectPranava] ${topic}\n\n${formattedBody}`
@@ -40,7 +46,7 @@ export default function ContactFormClient() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // clipboard unavailable
+      setNotice(`Clipboard unavailable. Please email ${SITE_CONFIG.contactEmail} directly.`);
     }
   };
 
@@ -178,7 +184,10 @@ export default function ContactFormClient() {
         <textarea
           rows={4}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            if (notice) setNotice("");
+          }}
           placeholder="Share your question, correction, or source reference…"
           style={{
             padding: "12px 14px",
@@ -193,9 +202,21 @@ export default function ContactFormClient() {
         />
       </label>
 
+      {notice && (
+        <p role="alert" style={{ margin: 0, fontSize: "14px", color: "var(--gold-text)", fontWeight: 600 }}>
+          {notice}
+        </p>
+      )}
+
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
         <a
           href={mailtoHref}
+          onClick={(e) => {
+            if (!message.trim()) {
+              e.preventDefault();
+              setNotice("Please write a brief message before opening your email app.");
+            }
+          }}
           className="interactive-pill"
           style={{
             display: "inline-flex",

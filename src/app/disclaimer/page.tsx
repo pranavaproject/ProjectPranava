@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LegalShell from "@/components/LegalShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -31,7 +32,10 @@ export default function DisclaimerPage() {
         }}
       />
 
-      <LegalShell title="Disclaimer">
+      <LegalShell
+        title="Disclaimer"
+        effectiveDate={SITE_CONFIG.effectiveDate}
+      >
         <p style={{ margin: 0 }}>
           <strong style={{ color: "var(--indigo)" }}>
             Spiritual and educational content.
@@ -82,8 +86,17 @@ export default function DisclaimerPage() {
         <p style={{ margin: 0 }}>
           <strong style={{ color: "var(--indigo)" }}>Advertising.</strong> Ads
           displayed on the site are served by third-party advertising partners
-          such as Google. Display of an advertisement does not imply
-          endorsement by {SITE_CONFIG.legalName}.
+          such as Google (via Google AdSense). Display of an advertisement does
+          not imply endorsement by {SITE_CONFIG.legalName}. To learn how cookies
+          and ad preferences work, read our{" "}
+          <Link href="/privacy" style={{ textDecoration: "underline" }}>
+            Privacy &amp; Cookie Policy
+          </Link>{" "}
+          or{" "}
+          <Link href="/contact" style={{ textDecoration: "underline" }}>
+            contact us
+          </Link>
+          .
         </p>
       </LegalShell>
     </>
