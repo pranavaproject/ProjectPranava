@@ -12,7 +12,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Bhagavad Gita Chapter 1 · Arjuna Vishada Yoga",
   description:
-    "Explore Bhagavad Gita Chapter 1 (Arjuna Vishada Yoga) across four dramatic movements, with full Sanskrit, word meanings and insights for Slokas 1.1 to 1.5.",
+    "Explore Bhagavad Gita Chapter 1 (Arjuna Vishada Yoga) across four dramatic movements, with full Sanskrit, word meanings and insights for all 47 slokas (1.1 to 1.47).",
   alternates: {
     canonical: "/bhagavad-gita/chapter-1",
   },
@@ -159,7 +159,7 @@ export default function ChapterOnePage() {
 
       <ChapterMovements publishedSlokas={publishedNumbers} />
 
-      {/* Published Sloka Studies 1.1–1.5 */}
+      {/* Published Sloka Studies 1.1–1.47 */}
       <Reveal>
         <section
           aria-labelledby="published-ch1-heading"
@@ -183,11 +183,11 @@ export default function ChapterOnePage() {
                 color: "var(--indigo)",
               }}
             >
-              Published Verse Studies (1.1 – 1.5)
+              Published Verse Studies (1.1 – {slokas.length})
             </h2>
             <p style={{ margin: "6px 0 0", color: "var(--ink-muted)" }}>
-              Read each opening verse in full with Sanskrit, word meanings and
-              reflections.
+              Read all {slokas.length} verses of Chapter 1 in full with Sanskrit,
+              word meanings and reflections.
             </p>
           </div>
 

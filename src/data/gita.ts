@@ -290,8 +290,8 @@ export const LIBRARY_DOORS: LibraryDoor[] = [
   {
     sanskrit: "अर्जुनविषादः",
     title: "Chapter 1 · Arjuna Vishada Yoga",
-    subtitle: "Four dramatic movements & complete studies of Slokas 1.1 to 1.5",
-    badge: "5 studies",
+    subtitle: "Four dramatic movements & complete studies of all 47 slokas (1.1 to 1.47)",
+    badge: "47 studies",
     href: "/bhagavad-gita/chapter-1",
   },
   {

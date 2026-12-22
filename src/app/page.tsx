@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const ch1Slokas = SLOKAS.filter((s) => s.chapter === 1);
+  const ch1Slokas = SLOKAS.filter((s) => s.chapter === 1).slice(0, 5);
   const featuredBlogs = BLOG_POSTS.slice(0, 6);
 
   return (
@@ -327,7 +327,7 @@ export default function HomePage() {
                 href="/bhagavad-gita/chapter-1"
                 style={{ fontSize: "14px", fontWeight: 700 }}
               >
-                Open Chapter 1 →
+                Open all 47 slokas →
               </Link>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>

@@ -91,7 +91,7 @@ export default function AboutPage() {
               href="/bhagavad-gita/chapter-1"
               style={{ textDecoration: "underline" }}
             >
-              Chapter 1 (Slokas 1.1–1.5)
+              Chapter 1 (Slokas 1.1–1.47)
             </Link>{" "}
             and{" "}
             <Link
